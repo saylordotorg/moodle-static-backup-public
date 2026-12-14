@@ -1,0 +1,226 @@
+[
+ {
+  "name": "template_13",
+  "value": "<p class=\"text-center\" style=\"text-align: center;\">\r\n  <a \r\n    role=\"menuitem\" \r\n    class=\"btn btn-sm btn-secondary btn-enrolpage\" \r\n    href=\"https://learn.saylor.org/enrol/index.php?id={courseid}\" \r\n    tabindex=\"-1\" \r\n    style=\"font-size: 14px; position: relative; margin: 0 auto; display: inline-block;\">\r\n    Enroll Me in This Course\r\n  </a>\r\n  <br>\r\n  <small style=\"display: block; margin-top: 4px; font-size: 12px; color: #6c757d; font-style: italic;\">\r\n    Confirm on the next page\r\n  </small>\r\n</p>"
+ },
+ {
+  "name": "template_15",
+  "value": "<div class=\"container mt-4 mb-5\">\r\n    <div class=\"row\">\r\n        <div class=\"col-md-6 d-flex align-items-stretch\">\r\n            <div class=\"card mb-4 w-100\" style=\"border:0;border-radius:.5rem;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.08);\">\r\n                <div class=\"card-header bg-primary text-white text-center\" style=\"padding:.65rem 1rem;\">\r\n                    <i class=\"fa fa-graduation-cap fa-2x mb-2\" aria-hidden=\"true\"></i>\r\n                    <h4 class=\"mb-0 text-white\" style=\"font-size:1.05rem;\">Certificate Final Exam Overview</h4>\r\n                </div>\r\n                <div class=\"card-body\" style=\"font-size:.92rem;\">\r\n                    <p>The Certificate Final Exam assesses your knowledge of the course materials. Achieving a passing grade of <strong>70% or higher</strong> qualifies you for a certificate from Saylor Academy.</p>\r\n                    <p class=\"mb-1\"><strong>For a successful exam:</strong></p>\r\n                    <ul class=\"list-group list-group-flush\" style=\"font-size:.92rem;\">\r\n                        <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\">Find a quiet, distraction-free space</li>\r\n                        <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\">Ensure a stable internet connection</li>\r\n                        <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\">Allocate enough time to finish uninterrupted</li>\r\n                    </ul>\r\n                </div>\r\n            </div>\r\n        </div>\r\n        <div class=\"col-md-6 d-flex align-items-stretch\">\r\n            <div class=\"card mb-4 w-100\" style=\"border:0;border-radius:.5rem;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.08);\">\r\n                <div class=\"card-header bg-primary text-white text-center\" style=\"padding:.65rem 1rem;\">\r\n                    <i class=\"fa fa-list-alt fa-2x mb-2\" aria-hidden=\"true\"></i>\r\n                    <h4 class=\"mb-0 text-white\" style=\"font-size:1.05rem;\">Structure &amp; Essential Details</h4>\r\n                </div>\r\n                <div class=\"card-body\" style=\"font-size:.92rem;\">\r\n                    <div class=\"row\">\r\n                        <div class=\"col-sm-6\">\r\n                            <div class=\"mb-1\"><strong>Exam Structure</strong></div>\r\n                            <ul class=\"list-group list-group-flush mb-2\" style=\"font-size:.9rem;\">\r\n                                <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\">Multiple-choice &amp; short answer</li>\r\n                                <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\">Covers all major course units</li>\r\n                                <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\">Unlimited attempts</li>\r\n                            </ul>\r\n                        </div>\r\n                        <div class=\"col-sm-6\">\r\n                            <div class=\"mb-1\"><strong>Essential Details</strong></div>\r\n                            <ul class=\"list-group list-group-flush\" style=\"font-size:.9rem;\">\r\n                                <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\"><strong>2 hours</strong> to complete</li>\r\n                                <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\">Wait <strong>7 days</strong> between attempts</li>\r\n                                <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\">Questions span multiple pages</li>\r\n                                <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\">Pick the best answer per question</li>\r\n                                <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\">Answers auto-save on navigation</li>\r\n                                <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\">Answer in any order; flag as needed</li>\r\n                                <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\">Grade available on submission</li>\r\n                                <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\"><strong>70%+</strong> to pass</li>\r\n                            </ul>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n\r\n    <div class=\"row\">\r\n        <div class=\"col-12\">\r\n            <div class=\"card mb-4 w-100\" style=\"border:0;border-radius:.5rem;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.08);\">\r\n                <div class=\"card-header bg-primary text-white text-center\" style=\"padding:.65rem 1rem;\">\r\n                    <i class=\"fa fa-shield fa-2x mb-2\" aria-hidden=\"true\"></i>\r\n                    <h4 class=\"mb-0 text-white\" style=\"font-size:1.05rem;\">Using the Exam Proctoring Tool</h4>\r\n                </div>\r\n                <div class=\"card-body\" style=\"font-size:.92rem;\">\r\n                    <p>Some final exams require verification steps before the <strong>Start Attempt</strong> button becomes available. Watch the short tutorial, then use the tabs to step through each requirement. Your screen may look slightly different depending on your course.</p>\r\n                    <style>\r\n                        #proctorTabs .nav-link { color: #185FA5; background-color: transparent; }\r\n                        #proctorTabs .nav-link:hover { color: #0C447C; background-color: rgba(24,95,165,.08); }\r\n                        #proctorTabs .nav-link.active { color: #ffffff !important; background-color: #185FA5 !important; }\r\n                        #proctorTabs .nav-link.active:hover { color: #ffffff !important; background-color: #0C447C !important; }\r\n                    </style>\r\n                    <div class=\"row\">\r\n                        <div class=\"col-lg-4 mb-3 mb-lg-0\">\r\n                            <div class=\"rounded overflow-hidden border position-relative\" style=\"padding-top:56.25%;\">\r\n                                <iframe src=\"https://share.synthesia.io/embeds/videos/d706164b-9f7c-44f8-88f9-9bc18c71c593\"\r\n                                        loading=\"lazy\"\r\n                                        title=\"Synthesia video player - (Shortened) TaView Proctoring Video Tutorial\"\r\n                                        allowfullscreen allow=\"encrypted-media; fullscreen; microphone;\"\r\n                                        style=\"position:absolute;top:0;left:0;width:100%;height:100%;border:none;padding:0;margin:0;overflow:hidden;\"></iframe>\r\n                            </div>\r\n                            <div class=\"d-flex justify-content-between align-items-center mt-2\">\r\n                                <p class=\"text-muted small mb-0\"><i class=\"fa fa-play-circle\" aria-hidden=\"true\"></i> Click to play.</p>\r\n                                <button type=\"button\" class=\"btn btn-sm btn-outline-primary\" data-toggle=\"modal\" data-target=\"#proctorVideoModal\">\r\n                                    <i class=\"fa fa-expand mr-1\" aria-hidden=\"true\"></i>Enlarge\r\n                                </button>\r\n                            </div>\r\n                        </div>\r\n\r\n                        <div class=\"col-lg-3\">\r\n                            <div class=\"nav flex-column nav-pills\" id=\"proctorTabs\" role=\"tablist\" aria-orientation=\"vertical\">\r\n                                <a class=\"nav-link active\" id=\"tab-ready-link\" data-toggle=\"pill\" href=\"#tab-ready\" role=\"tab\" aria-controls=\"tab-ready\" aria-selected=\"true\" style=\"text-align:left;white-space:nowrap;padding:.5rem .7rem;margin-bottom:.3rem;font-size:.9rem;\"><i class=\"fa fa-check-square-o mr-2\" aria-hidden=\"true\"></i>Before You Begin</a>\r\n                                <a class=\"nav-link\" id=\"tab-checklist-link\" data-toggle=\"pill\" href=\"#tab-checklist\" role=\"tab\" aria-controls=\"tab-checklist\" aria-selected=\"false\" style=\"text-align:left;white-space:nowrap;padding:.5rem .7rem;margin-bottom:.3rem;font-size:.9rem;\"><i class=\"fa fa-tasks mr-2\" aria-hidden=\"true\"></i>Checklist</a>\r\n                                <a class=\"nav-link\" id=\"tab-acknowledge-link\" data-toggle=\"pill\" href=\"#tab-acknowledge\" role=\"tab\" aria-controls=\"tab-acknowledge\" aria-selected=\"false\" style=\"text-align:left;white-space:nowrap;padding:.5rem .7rem;margin-bottom:.3rem;font-size:.9rem;\"><i class=\"fa fa-file-text-o mr-2\" aria-hidden=\"true\"></i>Privacy &amp; Honesty</a>\r\n                                <a class=\"nav-link\" id=\"tab-security-link\" data-toggle=\"pill\" href=\"#tab-security\" role=\"tab\" aria-controls=\"tab-security\" aria-selected=\"false\" style=\"text-align:left;white-space:nowrap;padding:.5rem .7rem;margin-bottom:.3rem;font-size:.9rem;\"><i class=\"fa fa-lock mr-2\" aria-hidden=\"true\"></i>Security Check</a>\r\n                                <a class=\"nav-link\" id=\"tab-face-link\" data-toggle=\"pill\" href=\"#tab-face\" role=\"tab\" aria-controls=\"tab-face\" aria-selected=\"false\" style=\"text-align:left;white-space:nowrap;padding:.5rem .7rem;margin-bottom:.3rem;font-size:.9rem;\"><i class=\"fa fa-user-circle-o mr-2\" aria-hidden=\"true\"></i>Facial Recognition</a>\r\n                                <a class=\"nav-link\" id=\"tab-monitor-link\" data-toggle=\"pill\" href=\"#tab-monitor\" role=\"tab\" aria-controls=\"tab-monitor\" aria-selected=\"false\" style=\"text-align:left;white-space:nowrap;padding:.5rem .7rem;margin-bottom:.3rem;font-size:.9rem;\"><i class=\"fa fa-desktop mr-2\" aria-hidden=\"true\"></i>One Monitor</a>\r\n                                <a class=\"nav-link\" id=\"tab-finish-link\" data-toggle=\"pill\" href=\"#tab-finish\" role=\"tab\" aria-controls=\"tab-finish\" aria-selected=\"false\" style=\"text-align:left;white-space:nowrap;padding:.5rem .7rem;margin-bottom:.3rem;font-size:.9rem;\"><i class=\"fa fa-life-ring mr-2\" aria-hidden=\"true\"></i>Finish &amp; Help</a>\r\n                            </div>\r\n                        </div>\r\n\r\n                        <div class=\"col-lg-5\">\r\n                            <div class=\"tab-content\" id=\"proctorTabsContent\" style=\"background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:.5rem;padding:.9rem 1rem;min-height:230px;\">\r\n                                <div class=\"tab-pane fade show active\" id=\"tab-ready\" role=\"tabpanel\" aria-labelledby=\"tab-ready-link\">\r\n                                    <p class=\"mb-1\" style=\"margin-top:0;\"><strong>Prepare your device and environment first:</strong></p>\r\n                                    <ul class=\"list-group list-group-flush\" style=\"font-size:.9rem;\">\r\n                                        <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\">Use a desktop, laptop, or mobile device with a working camera</li>\r\n                                        <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\">Sit in a well-lit spot where your face is clearly visible</li>\r\n                                        <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\">Close extra tabs, messaging apps, and remote desktop software</li>\r\n                                        <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\">If one monitor is required, disconnect extra displays</li>\r\n                                    </ul>\r\n                                </div>\r\n                                <div class=\"tab-pane fade\" id=\"tab-checklist\" role=\"tabpanel\" aria-labelledby=\"tab-checklist-link\">\r\n                                    <p class=\"mb-1\" style=\"margin-top:0;\">Open the exam from your course page. If proctoring is required, you'll see a <strong>\"Before You Can Begin\"</strong> section. <strong>Start Attempt</strong> stays locked until every item is complete:</p>\r\n                                    <ul class=\"list-group list-group-flush\" style=\"font-size:.9rem;\">\r\n                                        <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\">Privacy notice</li>\r\n                                        <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\">Honesty statement</li>\r\n                                        <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\">Security check</li>\r\n                                        <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\">Facial recognition</li>\r\n                                        <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\">One-monitor verification</li>\r\n                                    </ul>\r\n                                    <p class=\"mt-2 mb-0 small\">Each step updates from <strong>pending</strong> to <strong>complete</strong> automatically.</p>\r\n                                </div>\r\n                                <div class=\"tab-pane fade\" id=\"tab-acknowledge\" role=\"tabpanel\" aria-labelledby=\"tab-acknowledge-link\">\r\n                                    <div class=\"mb-1\"><strong>Privacy Notice</strong></div>\r\n                                    <p>Review the privacy notice, which explains what may be collected during the exam (such as webcam images or verification data), then select the checkbox to acknowledge it.</p>\r\n                                    <div class=\"mb-1\"><strong>Honesty Statement</strong></div>\r\n                                    <p class=\"mb-0\">Read the full honesty statement affirming you'll complete the exam using your own work, then select the acknowledgment checkbox to confirm.</p>\r\n                                </div>\r\n                                <div class=\"tab-pane fade\" id=\"tab-security\" role=\"tabpanel\" aria-labelledby=\"tab-security-link\">\r\n                                    <div class=\"mb-1\"><strong>Security Check</strong></div>\r\n                                    <p>Some exams include a brief security verification, such as a CAPTCHA or checkbox confirmation.</p>\r\n                                    <ul class=\"list-group list-group-flush\" style=\"font-size:.9rem;\">\r\n                                        <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\">Wait for the check to finish verifying</li>\r\n                                        <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\">Once successful, the step is marked complete</li>\r\n                                        <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\">If it doesn't load, refresh the page once</li>\r\n                                    </ul>\r\n                                    <p class=\"mb-0\">Still stuck? Our support team handles this proctoring tool directly, so email <strong>contact@saylor.org</strong> with your course name and a description of the issue, and we'll help you get through it.</p>\r\n                                </div>\r\n                                <div class=\"tab-pane fade\" id=\"tab-face\" role=\"tabpanel\" aria-labelledby=\"tab-face-link\">\r\n                                    <div class=\"mb-1\"><strong>Facial Recognition</strong></div>\r\n                                    <p class=\"mb-1\">Some exams require facial recognition before you can begin:</p>\r\n                                    <ul class=\"list-group list-group-flush\" style=\"font-size:.9rem;\">\r\n                                        <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\">Look directly at the camera</li>\r\n                                        <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\">Keep your face centered in the frame</li>\r\n                                        <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\">Make sure the room is well lit</li>\r\n                                        <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\">If not detected, adjust lighting, move closer, try again</li>\r\n                                    </ul>\r\n                                </div>\r\n                                <div class=\"tab-pane fade\" id=\"tab-monitor\" role=\"tabpanel\" aria-labelledby=\"tab-monitor-link\">\r\n                                    <div class=\"mb-1\"><strong>One Monitor Required</strong></div>\r\n                                    <p class=\"mb-1\">Some exams require that only one display is active during the exam.</p>\r\n                                    <ul class=\"list-group list-group-flush\" style=\"font-size:.9rem;\">\r\n                                        <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\">If multiple displays are detected, disconnect or disable the extras</li>\r\n                                        <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\">Run the check again once only one display is active</li>\r\n                                    </ul>\r\n                                </div>\r\n                                <div class=\"tab-pane fade\" id=\"tab-finish\" role=\"tabpanel\" aria-labelledby=\"tab-finish-link\">\r\n                                    <p class=\"mb-1\" style=\"margin-top:0;\">Once all items are complete, <strong>Start Attempt</strong> unlocks. Review the instructions once more, then select <strong>Start Attempt</strong>. If you hit an issue:</p>\r\n                                    <ul class=\"list-group list-group-flush\" style=\"font-size:.9rem;\">\r\n                                        <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\"><strong>Camera issues:</strong> check browser permissions and close other apps using the camera</li>\r\n                                        <li class=\"list-group-item py-1\" style=\"border:0;background:transparent;\"><strong>Face recognition:</strong> ensure your face is centered and clearly visible</li>\r\n                                    </ul>\r\n                                    <p class=\"mt-2 mb-0 small\">Read each question carefully and do your best. Good luck!</p>\r\n                                </div>\r\n                            </div>\r\n                        </div>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n\r\n    <div class=\"modal fade\" id=\"proctorVideoModal\" tabindex=\"-1\" role=\"dialog\" aria-labelledby=\"proctorVideoModalLabel\" aria-hidden=\"true\">\r\n        <div class=\"modal-dialog modal-dialog-centered modal-xl\" role=\"document\" style=\"max-width:450px;\">\r\n            <div class=\"modal-content\">\r\n                <div class=\"modal-header py-2\">\r\n                    <h5 class=\"modal-title\" id=\"proctorVideoModalLabel\" style=\"font-size:1rem;\">Proctoring Video Tutorial</h5>\r\n                    <button type=\"button\" class=\"close\" data-dismiss=\"modal\" aria-label=\"Close\">\r\n                        <span aria-hidden=\"true\">&times;</span>\r\n                    </button>\r\n                </div>\r\n                <div class=\"modal-body p-0\">\r\n                    <div class=\"position-relative\" style=\"padding-top:56.25%;\">\r\n                        <iframe id=\"proctorVideoModalIframe\"\r\n                                data-src=\"https://share.synthesia.io/embeds/videos/d706164b-9f7c-44f8-88f9-9bc18c71c593\"\r\n                                title=\"Synthesia video player - enlarged\"\r\n                                allowfullscreen allow=\"encrypted-media; fullscreen; microphone;\"\r\n                                style=\"position:absolute;top:0;left:0;width:100%;height:100%;border:none;\"></iframe>\r\n                    </div>\r\n                </div>\r\n            </div>\r\n        </div>\r\n    </div>\r\n</div>"
+ },
+ {
+  "name": "template_21",
+  "value": "<div class=\"d-flex justify-content-around\">\r\n<video  width=\"@@width@@\" height=\"@@height@@\" controls=\"true\" class=\"embed-responsive video-js\" frameborder=\"0\" allowfullscreen=\"allowfullscreen\" style=\"max-width:560px !important;\">\r\n<source src=\"@@videolink@@\" type=\"@@mimetype@@\">\r\n<track src=\"@@tracklink@@\" label=\"English\" kind=\"subtitles\" srclang=\"en-us\" default >\r\n@@alttext@@\r\n</video>\r\n</div>"
+ },
+ {
+  "name": "template_25",
+  "value": "<p><i class=\"fa fa-info-circle mr-2\" aria-hidden=\"true\"></i>Important: If you pass the exam, the following name will be listed on your certificate:\r\n    <strong>{fullname}</strong>.\r\n    If this is not the name you want to appear, please update your name in your <a href=\"https://learn.saylor.org/user/profile.php\">User Profile</a>\r\n    <u>before attempting the exam</u>. You can find all your earned certificates in the <a href=\"https://learn.saylor.org/admin/tool/certificate/my.php\">My certificates</a> area of your student profile.\r\n</p>"
+ },
+ {
+  "name": "template_26",
+  "value": "<!-- Directions -->\r\n<div class=\"alert alert-primary\">\r\n  <p><strong>Welcome to the AI Learning Zone!</strong></p>\r\n  <p>This interactive space introduces SOLA, the internal AI tool available in Saylor University courses. Here, you will learn what SOLA is and how to use it effectively to support your success in this course. The AI Learning Zone will also help you explore how AI extends beyond the coursework by connecting course concepts to real-world applications, deepening your understanding, and supporting you in using AI as a tool for learning, problem-solving, and exploration.</p>\r\n</div>\r\n<!-- Genially embed -->\r\n<div class=\"embed-responsive embed-responsive-16by9\">\r\n  <iframe class=\"embed-responsive-item\"\r\n          title=\"@@category@@: AI Learning Zone\"\r\n          src=\"https://view.genially.com/@@embedid@@\"\r\n          allowfullscreen\r\n          loading=\"lazy\"></iframe>\r\n</div>\r\n<!-- Source & license -->\r\n<hr>\r\n<p class=\"small\">\r\n  <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\" target=\"_blank\" rel=\"license noopener noreferrer\"><img src=\"https://i.creativecommons.org/l/by-nc-sa/4.0/80x15.png\" alt=\"Creative Commons License\"></a>\r\n  All instructional content, including AI-assisted adaptations and custom interactive learning activities created in Genially, is licensed by Saylor University under the <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\" target=\"_blank\" rel=\"license noopener noreferrer\">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0)</a>. All Genially proprietary elements&mdash;templates, themes, built-in assets, stock media, and other &ldquo;Genially Content&rdquo;&mdash;remain subject to Genially&rsquo;s Terms of Service and are not covered by this Creative Commons license. These elements must remain embedded in the course and cannot be reused or redistributed independently.\r\n</p>"
+ },
+ {
+  "name": "template_3",
+  "value": "<div id=\"course-summary-area\" class=\"my-2 my-md-3 my-2 my-md-3 d-flex flex-column align-items-center align-items-md-stretch\">\r\n    <div id=\"course-summary-container\" class=\"\">\r\n        <ul id=\"course-summary\" class=\"my-auto d-flex flex-column flex-md-row flex-nowrap justify-content-start justify-content-md-around align-items-start align-items-md-stretch\">\r\n            <li id=\"course-summary-item-time\" style=\"color: #f16505\" class=\"my-2 text-center d-inline-block flex-nowrap fa fa-clock-o\">\r\n                <div class=\"text-dark d-inline-block pl-1 pl-sm-2\" style=\"font-family: 'Raleway',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol';\">\r\n                    Time: @@time@@ hours\r\n                </div>\r\n            </li>\r\n            <li id=\"course-summary-item-ceus\" style=\"color: #f16505\" class=\"my-2 text-center d-inline-block flex-nowrap fa fa-book\">\r\n                <div class=\"text-dark d-inline-block pl-1 pl-sm-2\" style=\"font-weight: normal; font-family: 'Raleway',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol';\">\r\n                    CEUs: {course_field_ceus}\r\n                </div>\r\n            </li>\r\n            <li id=\"course-summary-item-credit\" style=\"color: #f16505\" class=\"my-2 text-center d-inline-flex d-sm-inline-block flex-nowrap fa fa-graduation-cap\">\r\n                <div class=\"text-dark text-left text-sm-center d-inline-flex flex-column flex-nowrap align-items-start pl-1 pl-sm-2 align-items-md-center\" style=\"font-family: 'Raleway',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol';\">\r\n                    <div id=\"credit-recommended flex-wrap\">\r\n                        College Credit Recommended\r\n                    </div>\r\n                    <!--<div id=\"proctor-fee\">\r\n                        ($25 Proctor Fee)\r\n                    </div>-->\r\n                </div>\r\n            </li>\r\n            <li id=\"course-summary-item-certificate\" style=\"color: #f16505\" class=\"my-2 text-center d-inline-block flex-nowrap fa fa-newspaper-o\">\r\n                <div class=\"text-dark d-inline-block pl-1 pl-sm-2\" style=\"font-family: 'Raleway',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol';\">\r\n                    Free Certificate\r\n                </div>\r\n            </li>\r\n        </ul>\r\n    </div>\r\n</div>"
+ },
+ {
+  "name": "template_6",
+  "value": "<p>Upon successful completion of this unit, you will be able to:</p>\r\n <div id=\"unitLOs\">@@unit_objectives@@</div>"
+ },
+ {
+  "name": "template_7",
+  "value": "<div id=\"instructional_prose\" class=\"alert alert-primary\" role=\"alert\">\r\n  <p>@@instructional_prose@@\r\n  </p>\r\n</div>"
+ },
+ {
+  "name": "template_amd_13",
+  "value": "1"
+ },
+ {
+  "name": "template_amd_15",
+  "value": "1"
+ },
+ {
+  "name": "template_amd_21",
+  "value": "1"
+ },
+ {
+  "name": "template_amd_25",
+  "value": "1"
+ },
+ {
+  "name": "template_amd_26",
+  "value": "0"
+ },
+ {
+  "name": "template_amd_3",
+  "value": "1"
+ },
+ {
+  "name": "template_amd_6",
+  "value": "1"
+ },
+ {
+  "name": "template_amd_7",
+  "value": "1"
+ },
+ {
+  "name": "templatedefaults_13",
+  "value": "courseid=00"
+ },
+ {
+  "name": "templatedefaults_15",
+  "value": ""
+ },
+ {
+  "name": "templatedefaults_21",
+  "value": "videolink=,width=560,height=315,mimetype=video/mp4,alttext=Your browser doesn't support embedded videos"
+ },
+ {
+  "name": "templatedefaults_25",
+  "value": ""
+ },
+ {
+  "name": "templatedefaults_26",
+  "value": ""
+ },
+ {
+  "name": "templatedefaults_3",
+  "value": ""
+ },
+ {
+  "name": "templatedefaults_6",
+  "value": "unit_objectives=[1] Unit 1 outcome; [2] Unit 2 outcome; [3] Unit 3 outcome;"
+ },
+ {
+  "name": "templatedefaults_7",
+  "value": "instructional_prose"
+ },
+ {
+  "name": "templateend_13",
+  "value": ""
+ },
+ {
+  "name": "templateend_15",
+  "value": ""
+ },
+ {
+  "name": "templateend_21",
+  "value": ""
+ },
+ {
+  "name": "templateend_25",
+  "value": ""
+ },
+ {
+  "name": "templateend_26",
+  "value": ""
+ },
+ {
+  "name": "templateend_3",
+  "value": ""
+ },
+ {
+  "name": "templateend_6",
+  "value": ""
+ },
+ {
+  "name": "templateend_7",
+  "value": ""
+ },
+ {
+  "name": "templatekey_13",
+  "value": "enroll_me"
+ },
+ {
+  "name": "templatekey_15",
+  "value": "certificate_exam_instructions_with_proctoring"
+ },
+ {
+  "name": "templatekey_21",
+  "value": "video"
+ },
+ {
+  "name": "templatekey_25",
+  "value": "course_completion_certificate_instructions_template"
+ },
+ {
+  "name": "templatekey_26",
+  "value": "ailearningzone"
+ },
+ {
+  "name": "templatekey_3",
+  "value": "QuickInfo-3"
+ },
+ {
+  "name": "templatekey_6",
+  "value": "unit_learning_objectives"
+ },
+ {
+  "name": "templatekey_7",
+  "value": "instructional_prose"
+ },
+ {
+  "name": "templaterequire_js_13",
+  "value": ""
+ },
+ {
+  "name": "templaterequire_js_15",
+  "value": ""
+ },
+ {
+  "name": "templaterequire_js_21",
+  "value": ""
+ },
+ {
+  "name": "templaterequire_js_25",
+  "value": ""
+ },
+ {
+  "name": "templaterequire_js_26",
+  "value": ""
+ },
+ {
+  "name": "templaterequire_js_3",
+  "value": ""
+ },
+ {
+  "name": "templaterequire_js_6",
+  "value": ""
+ },
+ {
+  "name": "templaterequire_js_7",
+  "value": ""
+ },
+ {
+  "name": "templatescript_13",
+  "value": ""
+ },
+ {
+  "name": "templatescript_15",
+  "value": "function initProctorModal() {\r\n    var modalEl = document.getElementById('proctorVideoModal');\r\n    if (!modalEl) return;\r\n    var iframe = document.getElementById('proctorVideoModalIframe');\r\n    var enlargeBtn = document.querySelector('[data-target=\"#proctorVideoModal\"]');\r\n\r\n    function loadVideo() {\r\n        if (iframe && !iframe.getAttribute('src')) {\r\n            iframe.setAttribute('src', iframe.getAttribute('data-src'));\r\n        }\r\n    }\r\n    function unloadVideo() {\r\n        if (iframe) {\r\n            iframe.setAttribute('src', '');\r\n        }\r\n    }\r\n\r\n    if (enlargeBtn) {\r\n        enlargeBtn.addEventListener('click', loadVideo);\r\n    }\r\n\r\n    var observer = new MutationObserver(function (mutations) {\r\n        mutations.forEach(function (m) {\r\n            if (m.attributeName === 'class') {\r\n                if (modalEl.classList.contains('show')) {\r\n                    loadVideo();\r\n                } else {\r\n                    unloadVideo();\r\n                }\r\n            }\r\n        });\r\n    });\r\n    observer.observe(modalEl, { attributes: true });\r\n}\r\n\r\nif (document.readyState === 'loading') {\r\n    document.addEventListener('DOMContentLoaded', initProctorModal);\r\n} else {\r\n    initProctorModal();\r\n}"
+ },
+ {
+  "name": "templatescript_21",
+  "value": ""
+ },
+ {
+  "name": "templatescript_25",
+  "value": ""
+ },
+ {
+  "name": "templatescript_26",
+  "value": ""
+ },
+ {
+  "name": "templatescript_3",
+  "value": ""
+ },
+ {
+  "name": "templatescript_6",
+  "value": "const unitLOsElement = document.getElementById('unitLOs');\r\n\r\nif (unitLOsElement) {\r\n  const objectivesString = unitLOsElement.textContent;\r\n  const objectivesArray = objectivesString.split(\"; \"); // Split on \"; \"\r\n\r\n  unitLOsElement.textContent = ''; \r\n  const objectivesList = document.createElement('ol'); \r\n  // objectivesList.classList.add('list-group', 'list-group-flush');\r\n\r\n  objectivesArray.forEach((objective, index) => {\r\n    const listItem = document.createElement('li');\r\n\r\n    // Remove the leading \"[1]\" part, add a semicolon, and handle \"and\"\r\n    let formattedObjective = objective.slice(4) + \";\"; \r\n    if (index === objectivesArray.length - 1) {\r\n      formattedObjective = formattedObjective.replace(\";\", \".\"); \r\n    }\r\n    listItem.textContent = formattedObjective;\r\n//    listItem.classList.add('list-group-item'); // Add 'list-group-item' class to <li>\r\n\r\n    objectivesList.appendChild(listItem); \r\n  }); \r\n\r\n  unitLOsElement.appendChild(objectivesList); \r\n}\r\n"
+ },
+ {
+  "name": "templatescript_7",
+  "value": "// Function to replace [p][/p] placeholders with <p></p> tags\r\nfunction replacePlaceholdersWithTags(text) {\r\n  return text.replace(/\\[p\\](.*?)\\[\\/p\\]/g, '<p>$1</p>');\r\n}\r\n\r\nconst instructionalProseElement = document.getElementById('instructionalProse');\r\n\r\nif (instructionalProseElement) {\r\n  const introString = instructionalProseElement.textContent;\r\n  const processedIntroString = replacePlaceholdersWithTags(introString); // Replace placeholders\r\n\r\n  // Clear the existing text content only\r\n  instructionalProseElement.textContent = ''; \r\n  instructionalProseElement.innerHTML = processedIntroString; // Set the processed HTML content\r\n}\r\n"
+ }
+]

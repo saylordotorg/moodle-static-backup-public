@@ -1,0 +1,7 @@
+.superpowers/
+.venv/
+node_modules/
+__pycache__/
+.wrangler/
+*.egg-info/
+.pytest_cache/

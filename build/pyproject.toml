@@ -1,0 +1,18 @@
+[project]
+name = "backupsite"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["requests>=2.32", "boto3>=1.35", "google-auth>=2.35", "tzdata>=2024.1"]
+
+[project.optional-dependencies]
+test = ["pytest>=8.3"]
+
+[project.scripts]
+backupsite = "backupsite.main:cli"
+static-backup = "backupsite.static_backup_cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+include = ["backupsite*"]

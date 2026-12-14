@@ -1,0 +1,32 @@
+{
+  "data": {
+    "viewer": {
+      "accounts": [
+        {
+          "workersInvocationsAdaptive": [
+            {"sum": {"requests": 4200000}}
+          ],
+          "r2OperationsAdaptiveGroups": [
+            {"dimensions": {"actionType": "PutObject"}, "sum": {"requests": 600000}},
+            {"dimensions": {"actionType": "CopyObject"}, "sum": {"requests": 1000}},
+            {"dimensions": {"actionType": "CreateMultipartUpload"}, "sum": {"requests": 200}},
+            {"dimensions": {"actionType": "UploadPart"}, "sum": {"requests": 3000}},
+            {"dimensions": {"actionType": "CompleteMultipartUpload"}, "sum": {"requests": 200}},
+            {"dimensions": {"actionType": "ListObjects"}, "sum": {"requests": 5600}},
+            {"dimensions": {"actionType": "DeleteObject"}, "sum": {"requests": 90000}},
+            {"dimensions": {"actionType": "GetObject"}, "sum": {"requests": 3900000}},
+            {"dimensions": {"actionType": "HeadObject"}, "sum": {"requests": 100000}},
+            {"dimensions": {"actionType": "SomeFutureAction"}, "sum": {"requests": 777}}
+          ],
+          "r2StorageAdaptiveGroups": [
+            {"max": {"payloadSize": 42500000000}}
+          ],
+          "durableObjectsInvocationsAdaptiveGroups": [
+            {"sum": {"requests": 350000}}
+          ]
+        }
+      ]
+    }
+  },
+  "errors": null
+}

@@ -1,0 +1,31 @@
+{
+  "pepper": "test-pepper",
+  "note": "HMAC-SHA256(pepper, kind + ':' + norm(value)), lowercase hex. norm: email = strip ASCII whitespace (space, \\t, \\r, \\n, \\f, \\v) then lowercase; nsdc = strip ASCII whitespace only. Shared by build/tests/test_roster.py and the Worker tests.",
+  "vectors": [
+    {
+      "kind": "email",
+      "value": " Ana@Gmail.com ",
+      "hex": "f46ae18fb937bf2d1e05fff43ad1c4f8250421b4140fae7ec9e5ecb3d2a44229"
+    },
+    {
+      "kind": "email",
+      "value": "ana@gmail.com",
+      "hex": "f46ae18fb937bf2d1e05fff43ad1c4f8250421b4140fae7ec9e5ecb3d2a44229"
+    },
+    {
+      "kind": "nsdc",
+      "value": " AbC-12345 ",
+      "hex": "a9eec2a0055b66f77052f07c83ae35ff91d7eecd24246e5bc9a5d2d167b2be91"
+    },
+    {
+      "kind": "email",
+      "value": "José.Müller@Exämple.org",
+      "hex": "6ed027e6322afab8425f946ca2ca9692580d3fb4ceced5857f55ec3f6281b366"
+    },
+    {
+      "kind": "email",
+      "value": "\tBo@Example.ORG\n",
+      "hex": "599628d38b0d93f7e937c8c9f2d06a78aa6bb75104cba3a4604223c9480462d3"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+name = "moodle-static-backup"
+main = "src/index.ts"
+compatibility_date = "2024-09-23"
+
+# Routes: the test hostname and the staff preview host only. learn.saylor.org and degrees.saylor.org are added at production
+# launch (the internal runbook (not in this public copy), "Production launch"), never before. backup.saylor.org is a Worker custom domain, so Cloudflare
+# makes its DNS record and certificate on deploy; it has no origin (src/preview.ts, runbook 4.12). Routes must stay above the
+# first [table] in this file.
+routes = [ { pattern = "failover-test.saylor.org/*", zone_name = "saylor.org" }, { pattern = "failover-test-degrees.saylor.org/*", zone_name = "saylor.org" }, { pattern = "backup.saylor.org", custom_domain = true } ]
+
+# The Worker's own address, https://moodle-static-backup.nobody-11f.workers.dev, stays on. saylor.org reads the public status endpoint
+# there (/_backup/status.json), and it needs no zone route. Set explicitly because wrangler turns it off when routes are present.
+# Every other path on that host is a plain 404 (src/route.ts); only the status endpoint is answered. Top-level keys stay above the first [table].
+workers_dev = true
+# No per-version preview addresses (<version>-moodle-static-backup.nobody-11f.workers.dev): the one address above is the only one.
+preview_urls = false
+
+[vars]
+# Switching rules (Tom, 2026-10-28), the same for each site: the backup copy turns on once a site has been unhealthy for MORE than
+# FAIL_AFTER_MINUTES (one check a minute, so the 61st failed check in a row) and Moodle takes over again once it has been healthy for
+# RECOVER_AFTER_MINUTES or more (the 11th healthy check in a row). A drill on the test hostname deploys with
+# `npx wrangler deploy --var FAIL_AFTER_MINUTES:3` so it doesn't wait an hour, and a plain `npx wrangler deploy` puts 60
+# back. Whole numbers of 1 or more; anything else falls back to 60 and 10 (and the cron logs a warning). A test fails if these lines change.
+# 60, not 30 (Tom, 2026-11-02): going to the copy now also swaps DNS, and each false switch strands some students for about 5 minutes.
+FAIL_AFTER_MINUTES = "60"
+RECOVER_AFTER_MINUTES = "10"
+# DNS switcher (src/dns.ts, the internal runbook (not in this public copy) 4.13). While a site is in failover its Cloudflare DNS record is proxied, so the Worker answers;
+# otherwise it is DNS-only and students go straight to Moodle. The Worker secret CF_DNS_TOKEN ("Edit zone DNS" on saylor.org; never put it
+# in this file) and these ids let it do that. Each record is pinned: the Worker reads it first and does nothing unless its name, type
+# and content match, and it only ever changes the proxied flag. Fill the FILL_IN placeholders from the Cloudflare dashboard (runbook
+# 4.13): the zone id (the saylor.org Overview page), each record's id, its type (A, AAAA or CNAME) and its content (the address or hostname
+# it points at, exactly as the dashboard shows it). Until every one for a site is real, or without the secret, the switcher does nothing.
+# The test hostname's record (failover-test.saylor.org, an AAAA at 100::, a placeholder nothing reaches) is a third pinned record, moved
+# only by `static-backup test on|off` (KV test:override), never by Learn's mode: proxied while `test on`, DNS-only otherwise. That is how the
+# sign-in drill (runbook 5D) and the first real switch run with no student on a real record. Set it to DNS-only by hand once before the first
+# deploy of this (runbook 4.13), because a record the switcher has never changed is assumed to be DNS-only.
+DNS_ZONE_ID = "00000000000000000000000000000001"
+DNS_LEARN_RECORD_ID = "00000000000000000000000000000002"
+DNS_LEARN_RECORD_TYPE = "CNAME"
+DNS_LEARN_RECORD_CONTENT = "learn-origin.example.com"
+DNS_DEGREES_RECORD_ID = "00000000000000000000000000000003"
+DNS_DEGREES_RECORD_TYPE = "CNAME"
+DNS_DEGREES_RECORD_CONTENT = "degrees-origin.example.com"
+DNS_TEST_RECORD_ID = "00000000000000000000000000000004"
+DNS_TEST_RECORD_TYPE = "AAAA"
+DNS_TEST_RECORD_CONTENT = "100::"
+# Degrees' test hostname (failover-test-degrees.saylor.org, also an AAAA at 100::) is a fourth, on the same switch. Until all three are filled
+# in from the dashboard the cron leaves it out entirely (runbook 4.13). Create the record DNS-only first, for the same reason as above.
+DNS_TEST_DEGREES_RECORD_ID = "00000000000000000000000000000005"
+DNS_TEST_DEGREES_RECORD_TYPE = "AAAA"
+DNS_TEST_DEGREES_RECORD_CONTENT = "100::"
+# Sign-in. GOOGLE_CLIENT_ID is filled when Tom sends it; NSDC_TIMEZONE is the zone NSDC's zone-less time_stamp is read in;
+# MAX_IDENTITIES_PER_IP is the most distinct identities one IP may sign in as per hour.
+GOOGLE_CLIENT_ID = "0000000000-example.apps.googleusercontent.com"
+NSDC_TIMEZONE = "UTC"
+MAX_IDENTITIES_PER_IP = "10"
+# Off. The end-to-end run turns it on for one deploy with `npx wrangler deploy --var TEST_MODE:1`, and a plain
+# `npx wrangler deploy` puts it back. A test fails if this line is anything but "0".
+TEST_MODE = "0"
+
+[[r2_buckets]]
+binding = "BACKUP"
+bucket_name = "saylor-moodle-backup"
+
+[[kv_namespaces]]
+binding = "STATE"
+id = "00000000000000000000000000000006"
+
+[[durable_objects.bindings]]
+name = "COUNTER"
+class_name = "FailureCounter"
+
+[[durable_objects.bindings]]
+name = "GUARD"
+class_name = "AuthGuard"
+
+# The DNS switcher's ledger of what it has set, one object per site (src/dnsstate.ts). A Durable Object, not KV, so it is read after write.
+[[durable_objects.bindings]]
+name = "DNS_STATE"
+class_name = "DnsState"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["FailureCounter"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["AuthGuard"]
+
+[[migrations]]
+tag = "v3"
+new_sqlite_classes = ["DnsState"]
+
+[triggers]
+crons = ["* * * * *"]

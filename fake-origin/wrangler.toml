@@ -1,0 +1,13 @@
+name = "fake-origin"
+main = "src/index.ts"
+compatibility_date = "2024-09-23"
+workers_dev = true
+
+# The current mode (ok, down or maintenance) lives in one Durable Object, so it is the same everywhere.
+[[durable_objects.bindings]]
+name = "MODE"
+class_name = "ModeStore"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ModeStore"]
