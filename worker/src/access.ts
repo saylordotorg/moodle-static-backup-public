@@ -6,14 +6,13 @@
 import { decorateStatic, escapeHtml, type Notice } from "./banner";
 import { PROBE_HEADER } from "./bypass";
 import { guardCall } from "./guard";
-import { handleNsdc } from "./nsdc";
 import { degreesHomePage, notEnrolledPage, signInPage, slowDownPage } from "./pages";
 import { serveStatic } from "./serve";
 import { readSession, type Session } from "./session";
 import { googleEnabled, handleSignin, safeNext, typeName } from "./signin";
 import { STAFF_HEADER, isStaff } from "./staff";
 import type { Env, Site, UrlMap } from "./types";
-import { courseOf, loadUrlMap, resolve, type Target } from "./urlmap";
+import { courseOf, resolve, type Target } from "./urlmap";
 
 // Per signed-in identity (spec 7), on the guard object rl:<site>:<identity hash>. Fixed names and windows, never input.
 export const PAGE_LIMITS = [{ name: "page-10m", max: 120, window: 600 }, { name: "page-1d", max: 2000, window: 86400 }];
@@ -100,29 +99,18 @@ export function courseAllowed(t: Target, url: URL, map: UrlMap, s: Session | nul
   return c === "public" || (c !== null && s.c.includes(c));
 }
 
-// The routes sign-in owns in failover, or null: the sign-in endpoints, and on Learn the NSDC handoff and the NIELIT link
+// The routes sign-in owns in failover, or null: the sign-in endpoints, and on Learn the NIELIT link
 // (which shows the sign-in page: NIELIT learners use the email code). Route.ts calls this before it turns writes away,
-// because the sign-in forms and NSDC's handoff are POSTs. The staff link is route.ts's own, in every mode.
+// because the sign-in forms are POSTs. The staff link is route.ts's own, in every mode.
 export async function authRoutes(req: Request, env: Env, ctx: ExecutionContext, site: Site, now: number,
                                  current: string | null): Promise<Response | null> {
   const signin = await handleSignin(req, env, site, now, ctx);
   if (signin) return signin;
   if (site !== "learn") return null;
-  const nsdc = await handleNsdc(req, env, now, ctx, (id) => courseInCopy(env, site, current, id, ctx));
-  if (nsdc) return nsdc;
   if (new URL(req.url).pathname === NIELIT_PATH) return signInPage(site, "/", undefined, googleEnabled(env));
   return null;
 }
 
-async function courseInCopy(env: Env, site: Site, current: string | null, id: number, ctx: ExecutionContext): Promise<boolean> {
-  if (!current) return false;
-  try {
-    const map = await loadUrlMap(env, site, current, { keepAlive: (p) => ctx.waitUntil(p) });
-    return !!map && Object.hasOwn(map.courses, String(id));
-  } catch {
-    return false;
-  }
-}
 
 // What the gate decided: a response to send as it is, or "serve the copy" (`t` overrides the URL's own target, and
 // `staff` says the answer must not be cached). `charge` is set for a file: the rate limit is counted only once the copy

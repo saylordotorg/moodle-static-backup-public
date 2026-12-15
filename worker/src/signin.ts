@@ -19,7 +19,7 @@ const GOOGLE_PATH = "/_backup/auth/google", GOOGLE_CALLBACK = "/_backup/auth/goo
 const POST_PATHS = new Set([EMAIL_PATH, CODE_PATH, PICK_PATH]);
 
 const IP_LIMITS = [{ name: "signin-10m", max: 30, window: 600 }, { name: "signin-1h", max: 20, window: 3600 }];   // /email
-export const VERIFY_LIMITS = [{ name: "verify", max: 30, window: 600 }];   // /code, /pick, the Google callback and the NSDC handoff
+export const VERIFY_LIMITS = [{ name: "verify", max: 30, window: 600 }];   // /code, /pick, and the Google callback
 const ADDRESS_LIMITS = [{ name: "codes-1h", max: 3, window: 3600 }];
 // The site's send ceiling: a minute's burst and a day's total, in one guard call (nothing counts unless both allow it).
 export const SEND_LIMITS = [{ name: "sends-1m", max: 300, window: 60 }, { name: "send-day", max: 20000, window: 86400 }];
@@ -40,7 +40,7 @@ const GOOGLE_FAILED = "Google sign-in didn't work. Please try again, or get a co
 
 export const NO_STORE = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex", "Referrer-Policy": "no-referrer" };
 export const typeName = (e: unknown) => (e instanceof Error ? e.name : typeof e);
-const METHODS: readonly Method[] = ["email", "google", "nsdc"];
+const METHODS: readonly Method[] = ["email", "google"];
 export const plain = (status: number, text: string) =>
   new Response(text, { status, headers: { "Content-Type": "text/plain; charset=utf-8", ...NO_STORE } });
 
@@ -163,15 +163,13 @@ export interface StartOpts { ip: string; next: string; pick?: number }
 // distinct identities from one IP in an hour, the answer is the slow-down page. Throws when SESSION_SECRET or
 // ROSTER_PEPPER is unset, or when the guard can't be reached: the caller turns that into the unavailable page.
 export async function startSession(
-  env: Env, site: Site, method: Method, email: string | null, nsdc: string | null, now: number, opts: StartOpts,
+  env: Env, site: Site, method: Method, email: string, now: number, opts: StartOpts,
 ): Promise<Response | "pick" | "no-match" | "no-roster"> {
-  const kind = email !== null ? "email" : "nsdc";
-  const value = email ?? nsdc ?? "";
-  const r = await lookup(env, site, kind, value);
+  const r = await lookup(env, site, "email", email);
   if (r === "no-roster") {
     if (site === "degrees") return unavailablePage(site, UNAVAILABLE);
     if (!env.ROSTER_PEPPER) throw new Error("roster pepper not set");
-    return finishSession(env, site, method, { rosterId: "none", hash: await identHash(env.ROSTER_PEPPER, kind, value), learn: { c: [] } }, now, opts);
+    return finishSession(env, site, method, { rosterId: "none", hash: await identHash(env.ROSTER_PEPPER, "email", email), learn: { c: [] } }, now, opts);
   }
   return finishSession(env, site, method, r, now, opts);
 }
@@ -349,7 +347,7 @@ async function googleCallback(req: Request, env: Env, site: Site, now: number): 
     if (!code || code.length > 2048) return withCookie(signInPage(site, next, GOOGLE_FAILED, google), clearOidc());
     const email = googleEmail(await exchangeCode(env, req, code, o.v), env.GOOGLE_CLIENT_ID!, now);
     if (!email) return withCookie(signInPage(site, next, GOOGLE_FAILED, google), clearOidc());
-    const r = await startSession(env, site, "google", email, null, now, { ip, next });
+    const r = await startSession(env, site, "google", email, now, { ip, next });
     let res: Response;
     if (r instanceof Response) res = r;
     else if (r === "pick") res = await pickPage(env, site, "google", await identHash(env.ROSTER_PEPPER!, "email", email), next, now);
@@ -440,7 +438,7 @@ export async function handleSignin(
       const hash = await identHash(env.ROSTER_PEPPER, "email", addr.address);
       const v = await guardCall<{ ok: boolean }>(env, `code:${site}:${hash}`, "code/verify", { code: field("code").trim() });
       if (!v.ok) return checkEmailPage(site, next, addr.address, BAD_CODE);
-      const r = await startSession(env, site, "email", addr.address, null, now, { ip, next });
+      const r = await startSession(env, site, "email", addr.address, now, { ip, next });
       if (r instanceof Response) return r;
       if (r === "pick") return pickPage(env, site, "email", hash, next, now);
       if (r === "no-match") return signInPage(site, next, NO_ACCOUNT, google);

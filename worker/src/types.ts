@@ -11,10 +11,9 @@ export interface Env {
   // Sign-in secrets (set with `wrangler secret put`, never in wrangler.toml). Optional: until they are set, sign-in is
   // unavailable and the Worker behaves as it did before sign-in existed.
   SESSION_SECRET?: string; ROSTER_PEPPER?: string; SENDGRID_API_KEY?: string; GOOGLE_CLIENT_SECRET?: string;
-  NSDC_KEY?: string; NSDC_IV?: string;
-  // Sign-in vars (wrangler.toml [vars]). GOOGLE_CLIENT_ID is empty until Tom sends it; NSDC_TIMEZONE is the zone NSDC's
-  // zone-less time_stamp is read in; MAX_IDENTITIES_PER_IP is a count kept as a string (all vars are strings).
-  GOOGLE_CLIENT_ID?: string; NSDC_TIMEZONE?: string; MAX_IDENTITIES_PER_IP?: string;
+  // Sign-in vars (wrangler.toml [vars]). GOOGLE_CLIENT_ID is empty until Tom sends it;
+  // MAX_IDENTITIES_PER_IP is a count kept as a string (all vars are strings).
+  GOOGLE_CLIENT_ID?: string; MAX_IDENTITIES_PER_IP?: string;
   // "0" in wrangler.toml. Only the end-to-end run turns it on, with `wrangler deploy --var TEST_MODE:1` (see health.ts probeUrl).
   TEST_MODE?: string;
   // Switching rules (wrangler.toml [vars], whole minutes kept as strings): the copy turns on once a site has been unhealthy for MORE

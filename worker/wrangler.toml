@@ -49,10 +49,9 @@ DNS_TEST_RECORD_CONTENT = "100::"
 DNS_TEST_DEGREES_RECORD_ID = "00000000000000000000000000000005"
 DNS_TEST_DEGREES_RECORD_TYPE = "AAAA"
 DNS_TEST_DEGREES_RECORD_CONTENT = "100::"
-# Sign-in. GOOGLE_CLIENT_ID is filled when Tom sends it; NSDC_TIMEZONE is the zone NSDC's zone-less time_stamp is read in;
+# Sign-in. GOOGLE_CLIENT_ID is filled when Tom sends it;
 # MAX_IDENTITIES_PER_IP is the most distinct identities one IP may sign in as per hour.
 GOOGLE_CLIENT_ID = "0000000000-example.apps.googleusercontent.com"
-NSDC_TIMEZONE = "UTC"
 MAX_IDENTITIES_PER_IP = "10"
 # Off. The end-to-end run turns it on for one deploy with `npx wrangler deploy --var TEST_MODE:1`, and a plain
 # `npx wrangler deploy` puts it back. A test fails if this line is anything but "0".

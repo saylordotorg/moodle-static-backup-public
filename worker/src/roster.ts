@@ -1,5 +1,5 @@
 // Roster identifiers, hashed, and the shard lookup the sign-in routes use.
-// Never log an email, an NSDC id or a hash from here. A failure is logged by its error type name only (a message can quote
+// Never log an email or a hash from here. A failure is logged by its error type name only (a message can quote
 // the shard text).
 import { cachedGet } from "./kvcache";
 import type { Env, Site } from "./types";
@@ -15,12 +15,12 @@ function stripWs(value: string): string {
   while (end > start && WS.includes(value[end - 1])) end--;
   return value.slice(start, end);
 }
-function norm(kind: "email" | "nsdc", value: string): string {
+function norm(kind: "email", value: string): string {
   const v = stripWs(value);
-  return kind === "email" ? v.toLowerCase() : v;   // no Unicode normalization, exactly like the Python side
+  return v.toLowerCase();   // no Unicode normalization, exactly like the Python side
 }
 // Same rule as Python ident_hash: HMAC-SHA256(key = pepper as UTF-8, msg = `${kind}:${norm(value)}` as UTF-8), lowercase hex.
-export async function identHash(pepper: string, kind: "email" | "nsdc", value: string): Promise<string> {
+export async function identHash(pepper: string, kind: "email", value: string): Promise<string> {
   if (!pepper) throw new Error("ROSTER_PEPPER is not set");   // never hash with an empty key: every hash would be guessable
   const key = await crypto.subtle.importKey("raw", enc.encode(pepper), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const sig = new Uint8Array(await crypto.subtle.sign("HMAC", key, enc.encode(`${kind}:${norm(kind, value)}`)));
@@ -123,7 +123,7 @@ function degreesEntries(v: unknown): DegreesEntry[] {
 // Looks `value` up in the roster in force. "no-roster" means the answer can't be given (no roster published, ROSTER_PEPPER
 // unset, or a shard the manifest lists is missing or unreadable); a caller must not let a Degrees student in on it. A
 // person who simply isn't on the roster gets an empty entry (`learn: {c: []}` on Learn, `degrees: []` on Degrees).
-export async function lookup(env: Env, site: Site, kind: "email" | "nsdc", value: string): Promise<LookupResult | "no-roster"> {
+export async function lookup(env: Env, site: Site, kind: "email", value: string): Promise<LookupResult | "no-roster"> {
   if (!env.ROSTER_PEPPER) {
     console.error("roster lookup: ROSTER_PEPPER is not set");   // a fixed phrase: nothing about the request
     return "no-roster";
@@ -141,7 +141,7 @@ export async function lookup(env: Env, site: Site, kind: "email" | "nsdc", value
 const HASH_RE = /^[0-9a-f]{64}$/;
 // The same lookup by an identifier hash already computed (the sign-in pick step carries the hash, not the address).
 // Anything that isn't a lowercase hex SHA-256 is "no-roster": it never reaches an R2 key.
-export async function lookupHash(env: Env, site: Site, kind: "email" | "nsdc", hash: string): Promise<LookupResult | "no-roster"> {
+export async function lookupHash(env: Env, site: Site, kind: "email", hash: string): Promise<LookupResult | "no-roster"> {
   try {
     if (!HASH_RE.test(hash)) return "no-roster";
     const cur = await currentRoster(env, site);

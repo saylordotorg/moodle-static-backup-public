@@ -773,13 +773,6 @@ describe("failover: the sign-in gate", () => {
     expect(out.status).toBe(302);
     expect(out.headers.get("Set-Cookie")).toContain("__Host-backup_session=;");
   });
-  it("the NSDC post is handled in failover, not 503'd", async () => {
-    const r = await handle(get("/auth/nsdc/login.php", { method: "POST", body: "encrypt_data=",
-      headers: { "Content-Type": "application/x-www-form-urlencoded", "CF-Connecting-IP": `198.51.100.${Math.floor(Math.random() * 200) + 20}` } }),
-      env, ctx, { origin: okOrigin });
-    expect(r.status).not.toBe(503);
-    expect(await r.text()).toContain("Please return to eSkill India");
-  });
   it("nielit link shows sign-in", async () => {
     const r = await handle(get("/auth/nielit/login.php?u=1&t=2"), env, ctx, { origin: okOrigin });
     expect(r.status).toBe(200);
@@ -899,13 +892,6 @@ describe("failover: per-identity rate limits", () => {
 
 describe("normal mode: sign-in is off and our credentials never reach Moodle", () => {
   const get = tget;   // the pass-through path, so the test hostname (see tget)
-  it("normal mode POST /auth/nsdc/login.php goes to origin", async () => {
-    const seen: Request[] = [];
-    const r = await handle(get("/auth/nsdc/login.php", { method: "POST", body: "encrypt_data=x" }), env, ctx,
-      { origin: async (q) => { seen.push(q); return new Response("moodle nsdc"); } });
-    expect(await r.text()).toBe("moodle nsdc");
-    expect(seen).toHaveLength(1);
-  });
   it("the sign-in endpoints and the NIELIT link go to the origin", async () => {
     for (const p of ["/_backup/auth/signout", "/auth/nielit/login.php", "/_backup/auth/google"]) {
       const r = await handle(get(p), env, ctx, { origin: okOrigin });

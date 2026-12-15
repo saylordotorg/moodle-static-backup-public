@@ -143,7 +143,7 @@ export async function handle(req: Request, env: Env, ctx: ExecutionContext,
     if (copy) return copy;
   }
 
-  // Normal mode on the test hostname, and the admin bypass in any mode: Moodle answers everything. Sign-in and the NSDC and NIELIT
+  // Normal mode on the test hostname, and the admin bypass in any mode: Moodle answers everything. Sign-in and the NIELIT
   // handoffs are failover-only, so here they are ordinary requests for Moodle (the staff link was answered above). A thrown origin
   // call is not retried (a POST body is already consumed): the caller gets a 502, or a 504 for a page view.
   if ((mode === "normal" && !back) || (await hasValidBypass(req, env, now))) {
@@ -166,7 +166,7 @@ export async function handle(req: Request, env: Env, ctx: ExecutionContext,
   }
 
   // Failover, or normal mode reached through stale DNS (`back`: the same answers, with the "Moodle is back" notice in place of the
-  // maintenance banner). The sign-in routes come first: the sign-in forms and NSDC's handoff are POSTs. `withNotice` puts the notice on
+  // maintenance banner). The sign-in routes come first: the sign-in forms are POSTs. `withNotice` puts the notice on
   // the Worker's own HTML pages; a copy page already carries it (serveCopy), and the plain pages say it in their text (maint).
   const withNotice = (r: Response) => (back ? withBackNotice(r) : withMaintBanner(r, env, site, notice === "test"));
   // With the DNS switcher not set up, traffic reaching the Worker in normal mode means a record is proxied by mistake: say so (dns.ts).

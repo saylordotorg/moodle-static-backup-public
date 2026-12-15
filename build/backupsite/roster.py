@@ -1,5 +1,5 @@
 """Roster step: who may sign in, as hashed identifiers in 4,096 shards per kind (spec 6.1-6.3).
-Never log emails, NSDC ids or hashes from here; never select a credential column."""
+Never log emails or hashes from here; never select a credential column."""
 import hashlib, hmac, json, time
 from dataclasses import dataclass
 
@@ -8,15 +8,14 @@ class RosterUser:
     uid: int
     first: str
     emails: list[str]
-    nsdc: str | None
     courses: list[int]
 
 _WS = " \t\r\n\f\v"   # ASCII whitespace only, so the Worker's TypeScript can mirror it exactly
 
 def norm(kind: str, value: str) -> str:
-    return value.strip(_WS).lower() if kind == "email" else value.strip(_WS)
+    return value.strip(_WS).lower()
 
-# Rule: HMAC-SHA256(pepper, f"{kind}:{v}") hex; email v = strip ASCII " \t\r\n\f\v" then str.lower(); nsdc v = strip only.
+# Rule: HMAC-SHA256(pepper, f"{kind}:{v}") hex; email v = strip ASCII " \t\r\n\f\v" then str.lower().
 def ident_hash(pepper: str, kind: str, value: str) -> str:
     return hmac.new(pepper.encode(), f"{kind}:{norm(kind, value)}".encode(), hashlib.sha256).hexdigest()
 
@@ -37,20 +36,12 @@ WHERE u.id > {lo} AND u.id <= {hi} AND u.deleted = 0{extra} AND {_active(now, id
 GROUP BY u.id, {first}u.email, u.auth"""
 
 def _linked_sql(site: str, lo: int, hi: int) -> str:
-    sql = f"""SELECT l.userid, 'email' AS kind, l.email AS value FROM mdl_auth_oauth2_linked_login l
+    return f"""SELECT l.userid, 'email' AS kind, l.email AS value FROM mdl_auth_oauth2_linked_login l
 WHERE l.userid > {lo} AND l.userid <= {hi}"""
-    if site == "learn":
-        sql += f"""
-UNION ALL SELECT n.userid, 'nsdc' AS kind, n.nsdcid AS value FROM mdl_auth_nsdc_linked_login n
-WHERE n.userid > {lo} AND n.userid <= {hi}"""
-    return sql
 
 def _courses_sql(uids: list[int], now: int, ids: str) -> str:
     return f"""SELECT ue.userid, e.courseid FROM mdl_user_enrolments ue JOIN mdl_enrol e ON e.id = ue.enrolid
 WHERE ue.userid IN ({",".join(map(str, uids))}) AND {_active(now, ids)}"""
-
-def _placeholder(auth: str, email: str) -> bool:
-    return auth == "nsdc" and email.rsplit("@", 1)[-1] == "email.com"
 
 def _add(emails: list[str], value) -> None:
     e = norm("email", str(value or ""))
@@ -79,12 +70,11 @@ def fetch_roster(client, ds: int, site: str, included: set[int], batch: int = 50
         users: dict[int, RosterUser] = {}
         short: list[int] = []
         for r in rows:
-            uid, auth = int(r["id"]), str(r.get("auth") or "")
-            u = RosterUser(uid, str(r.get("firstname") or "") if site == "degrees" else "", [], None,
+            uid = int(r["id"])
+            u = RosterUser(uid, str(r.get("firstname") or "") if site == "degrees" else "", [],
                            sorted({int(c) for c in str(r["courses"] or "").split(",") if c.strip()}))
             email = norm("email", str(r.get("email") or ""))
-            if not _placeholder(auth, email):
-                _add(u.emails, email)
+            _add(u.emails, email)
             if len(u.courses) != int(r.get("n") or 0) or sum(u.courses) != int(float(r.get("s") or 0)):   # MySQL SUM is DECIMAL
                 short.append(uid)
             users[uid] = u
@@ -107,10 +97,7 @@ def fetch_roster(client, ds: int, site: str, included: set[int], batch: int = 50
             u = users.get(int(r["userid"]))
             if u is None:
                 continue
-            if r["kind"] == "email":
-                _add(u.emails, r["value"])
-            elif site == "learn" and u.nsdc is None and norm("nsdc", str(r["value"] or "")):
-                u.nsdc = norm("nsdc", str(r["value"]))
+            _add(u.emails, r["value"])
         out += users.values()
     return out
 
@@ -121,8 +108,6 @@ def build_shards(users: list[RosterUser], site: str, pepper: str) -> dict[str, b
     shards: dict[str, dict] = {}
     for u in users:
         idents = [("email", e) for e in u.emails]
-        if site == "learn" and u.nsdc:
-            idents.append(("nsdc", u.nsdc))
         for kind, value in idents:
             h = ident_hash(pepper, kind, value)
             shard = shards.setdefault(f"{kind}/{h[:3]}", {})

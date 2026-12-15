@@ -1,6 +1,6 @@
 // AuthGuard: the Durable Object behind sign-in rate limits, emailed codes and replay checks. One object per name
 // (idFromName), reached with guardCall(). Names in use: rl:<site>:<idhash> and ip:<site>:<ip> (limits), code:<site>:<emailhash>
-// (codes), send:<site> (the global send cap), nsdc:<sha256 of payload> (replay). Never log codes, request bodies, emails
+// (codes), send:<site> (the global send cap). Never log codes, request bodies, emails
 // or identifier hashes: exceptions are logged by type name only.
 //
 // Concurrency: a Durable Object runs one event at a time while it reads and writes storage (input gates), and every

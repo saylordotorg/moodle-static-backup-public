@@ -1,7 +1,7 @@
 // The signed sign-in session cookie. Never log the cookie, the identifier hash or anything decoded from it.
 import { sign, timingSafeEqual } from "./bypass";
 import type { Env, Site } from "./types";
-export type Method = "email" | "google" | "nsdc";
+export type Method = "email" | "google";
 // id is the identifier hash; u and f are the Degrees user id and first name; c is the enrolled course ids (already
 // ordered by the caller); r is the roster id the identity was matched against.
 export interface Session { site: Site; m: Method; id: string; u?: number; f?: string; c: number[]; r: string; exp: number }
@@ -12,7 +12,7 @@ const MAX_FIRST_NAME = 64;                // characters, for the same reason
 const MAX_COOKIE_BYTES = 4000;            // name=value; browsers drop a cookie past 4096. The 300-id cap meets this for any real course id; this is the backstop
 const ATTRS = "Path=/; Secure; HttpOnly; SameSite=Lax";
 const enc = new TextEncoder();
-const METHODS: readonly string[] = ["email", "google", "nsdc"];
+const METHODS: readonly string[] = ["email", "google"];
 // Domain separation: the signature covers "session:" + payload, so a token signed with SESSION_SECRET for any other
 // purpose can never be replayed as a session (and a session signature is no good anywhere else).
 const DOMAIN = "session:";

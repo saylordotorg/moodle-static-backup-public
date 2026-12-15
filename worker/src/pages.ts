@@ -126,11 +126,6 @@ export function unavailablePage(site: Site, msg: string): Response {
   return page(`Unavailable: ${SITE_NAMES[site]}`, `<h1>${escapeHtml(SITE_NAMES[site])}</h1><p>${escapeHtml(msg)}</p>`, 503, { "Retry-After": "300" });
 }
 
-export function nsdcNoAccountPage(site: Site): Response {
-  return page(`Sign in: ${SITE_NAMES[site]}`,
-    `<h1>${escapeHtml(SITE_NAMES[site])}</h1><p>Your Saylor account will be ready when the main site is back.</p>`);
-}
-
 export function googleNoMatchPage(): Response {
   return page(`Sign in: ${SITE_NAMES.degrees}`,
     `<h1>${escapeHtml(SITE_NAMES.degrees)}</h1><p>We couldn't find a Saylor University Degrees account for this Google account.</p>` +

@@ -9,25 +9,18 @@ describe("identHash", () => {
   it("identHash matches hash-vectors.json", async () => {
     expect(vectors.vectors.length).toBeGreaterThan(0);
     for (const v of vectors.vectors) {
-      expect(await identHash(vectors.pepper, v.kind as "email" | "nsdc", v.value), `${v.kind} ${JSON.stringify(v.value)}`).toBe(v.hex);
+      expect(await identHash(vectors.pepper, v.kind as "email", v.value), `${v.kind} ${JSON.stringify(v.value)}`).toBe(v.hex);
     }
   });
 
   it("matches Python on Unicode edge cases (expected values computed with build/backupsite/roster.py ident_hash)", async () => {
     const p = "test-pepper";
-    // A no-break space is not ASCII whitespace: it must survive, on both ends, for email and NSDC.
+    // A no-break space is not ASCII whitespace: it must survive, on both ends.
     expect(await identHash(p, "email", " Ana@Gmail.com ")).toBe("ed7cce9210f957cb32b52c65c39c6918256efdd2a53ca86242a7cf7d83984618");
-    expect(await identHash(p, "nsdc", " AbC-12345")).toBe("d65c78e1f630c37b4433f3ae09ba98806546b131582bb8c3cfb559eb57e7720a");
     // Lowercasing follows the full Unicode rules in both languages (Kelvin sign, dotted capital I, final sigma).
     expect(await identHash(p, "email", "Kelvin@x.org")).toBe("39e754dd18e7d99d95b12f0f2b35a8e48b7afa45ff5cd8612f8ef3313cdf7e16");
     expect(await identHash(p, "email", "İstanbul@x.org")).toBe("ad1657c853031789315a42db4b22282744b4894f755bcd1dccd7a53d47b4c7b0");
     expect(await identHash(p, "email", "ΟΔΟΣ@x.org")).toBe("4ea4fa4e8b7759a0b85086c61a90532e300111a6ea47e0239687567458db18be");
-  });
-
-  it("NSDC ids keep their case; email and nsdc hashes of the same text differ", async () => {
-    const p = "test-pepper";
-    expect(await identHash(p, "nsdc", "AbC-12345")).not.toBe(await identHash(p, "nsdc", "abc-12345"));
-    expect(await identHash(p, "nsdc", "abc-12345")).not.toBe(await identHash(p, "email", "abc-12345"));
   });
 
   it("whitespace runs hash in linear time (200k characters, either end and the middle)", async () => {
@@ -39,25 +32,25 @@ describe("identHash", () => {
     };
     const t0 = Date.now();
     // interior run: nothing to strip, so the value hashes as it is (this shape took seconds with the old regex)
-    expect(await identHash(p, "nsdc", "a" + run + "x")).toBe(await hmac("nsdc:a" + run + "x"));
+    expect(await identHash(p, "email", "a" + run + "x")).toBe(await hmac("email:a" + run + "x"));
     // runs on both ends are stripped
-    expect(await identHash(p, "nsdc", run + "a" + run)).toBe(await identHash(p, "nsdc", "a"));
+    expect(await identHash(p, "email", run + "a" + run)).toBe(await identHash(p, "email", "a"));
     expect(await identHash(p, "email", run + "A@B.org" + run)).toBe(await identHash(p, "email", "a@b.org"));
     // all whitespace: empty after stripping
-    expect(await identHash(p, "nsdc", run)).toBe(await hmac("nsdc:"));
+    expect(await identHash(p, "email", run)).toBe(await hmac("email:"));
     expect(Date.now() - t0).toBeLessThan(2000);
   }, 5000);
 
   it("an empty or missing pepper throws a clear error", async () => {
     await expect(identHash("", "email", "a@b.org")).rejects.toThrow("ROSTER_PEPPER is not set");
-    await expect(identHash(undefined as unknown as string, "nsdc", "x")).rejects.toThrow("ROSTER_PEPPER is not set");
+    await expect(identHash(undefined as unknown as string, "email", "x")).rejects.toThrow("ROSTER_PEPPER is not set");
   });
 });
 
 // ---- lookup: seed KV and R2 directly, with shards built from the vector pepper ----
 const PEPPER = vectors.pepper;
 const ID = "20261028T060000Z", OLD = "20261027T060000Z";
-type Kind = "email" | "nsdc";
+type Kind = "email";
 const shardName = async (kind: Kind, value: string) => `${kind}/${(await identHash(PEPPER, kind, value)).slice(0, 3)}`;
 const hashOf = (kind: Kind, value: string) => identHash(PEPPER, kind, value);
 
@@ -96,14 +89,6 @@ describe("lookup", () => {
     await seed("learn", ID, { [await shardName("email", "ana@gmail.com")]: [ID, { [h]: { c: [7] } }] });
     const r = await lookup(withPepper(PEPPER), "learn", "email", " Ana@Gmail.com ");
     expect(r).toEqual({ rosterId: ID, hash: h, learn: { c: [7] } });
-  });
-
-  it("a learn NSDC id is looked up in the nsdc shards and keeps its case", async () => {
-    const h = await hashOf("nsdc", "AbC-12345");
-    await seed("learn", ID, { [await shardName("nsdc", "AbC-12345")]: [ID, { [h]: { c: [9] } }] });
-    expect(await lookup(withPepper(PEPPER), "learn", "nsdc", " AbC-12345 ")).toEqual({ rosterId: ID, hash: h, learn: { c: [9] } });
-    const lower = await lookup(withPepper(PEPPER), "learn", "nsdc", "abc-12345");
-    expect(lower).toMatchObject({ learn: { c: [] } });
   });
 
   it("learn miss returns empty courses (hash absent from an existing shard, and shard absent from the manifest)", async () => {
@@ -256,9 +241,9 @@ describe("lookup", () => {
 
 describe("currentRoster", () => {
   it("returns the pointer's id and the manifest", async () => {
-    await seed("learn", ID, { "email/abc": [OLD, {}], "nsdc/def": [ID, {}] });
+    await seed("learn", ID, { "email/abc": [OLD, {}], "email/def": [ID, {}] });
     const cur = await currentRoster(env, "learn");
-    expect(cur).toEqual({ id: ID, manifest: { id: ID, count: 1, shards: { "email/abc": OLD, "nsdc/def": ID }, sha: {} } });
+    expect(cur).toEqual({ id: ID, manifest: { id: ID, count: 1, shards: { "email/abc": OLD, "email/def": ID }, sha: {} } });
   });
 
   it("the cached manifest is frozen, so a caller can't change what the next request sees", async () => {

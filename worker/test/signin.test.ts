@@ -4,7 +4,7 @@ import { sign } from "../src/bypass";
 import { guardCall, type AuthGuard } from "../src/guard";
 import { resetKvCache } from "../src/kvcache";
 import {
-  checkEmailPage, degreesHomePage, googleNoMatchPage, notEnrolledPage, nsdcNoAccountPage, pickAccountPage, signInPage,
+  checkEmailPage, degreesHomePage, googleNoMatchPage, notEnrolledPage, pickAccountPage, signInPage,
   slowDownPage, unavailablePage,
 } from "../src/pages";
 import { identHash, resetRosterCache, rosterInForce } from "../src/roster";
@@ -263,7 +263,7 @@ describe("email code sign-in", () => {
     expect(asked.status).toBe(503);
     expect(await asked.text()).toContain("Sign-in is temporarily unavailable. Please try again later.");
     expect(sent).toHaveLength(0);
-    const deg = await startSession(env, "degrees", "email", "sam@example.org", null, now(), { ip: IP, next: "/" });
+    const deg = await startSession(env, "degrees", "email", "sam@example.org", now(), { ip: IP, next: "/" });
     expect(deg).toBeInstanceOf(Response);
     expect((deg as Response).status).toBe(503);
     expect(await (deg as Response).text()).toContain("Sign-in is temporarily unavailable. Please try again later.");
@@ -293,22 +293,22 @@ describe("email code sign-in", () => {
   it("eleventh identity from one IP gets 429", async () => {
     const results: number[] = [];
     for (let i = 0; i < 11; i++) {
-      const r = await startSession(env, "learn", "email", `person${i}@example.org`, null, now(), { ip: IP, next: "/" });
+      const r = await startSession(env, "learn", "email", `person${i}@example.org`, now(), { ip: IP, next: "/" });
       results.push((r as Response).status);
     }
     expect(results).toEqual([...Array(10).fill(302), 429]);
     // the same identity again is still fine, and another IP is unaffected
-    expect(((await startSession(env, "learn", "email", "person3@example.org", null, now(), { ip: IP, next: "/" })) as Response).status).toBe(302);
-    expect(((await startSession(env, "learn", "email", "person10@example.org", null, now(), { ip: "198.51.100.9", next: "/" })) as Response).status).toBe(302);
+    expect(((await startSession(env, "learn", "email", "person3@example.org", now(), { ip: IP, next: "/" })) as Response).status).toBe(302);
+    expect(((await startSession(env, "learn", "email", "person10@example.org", now(), { ip: "198.51.100.9", next: "/" })) as Response).status).toBe(302);
   });
 
   it("degrees: no accounts is no-match, several without pick is pick, a listed pick wins", async () => {
     await seedRoster("degrees", { "kim@example.org": [{ u: 21, f: "Kim", c: [1] }, { u: 22, f: "Lee", c: [2] }] });
     const o = { ip: IP, next: "/" };
-    expect(await startSession(env, "degrees", "email", "nobody@example.org", null, now(), o)).toBe("no-match");
-    expect(await startSession(env, "degrees", "email", "kim@example.org", null, now(), o)).toBe("pick");
-    expect(await startSession(env, "degrees", "email", "kim@example.org", null, now(), { ...o, pick: 99 })).toBe("pick");
-    const r = await startSession(env, "degrees", "email", "kim@example.org", null, now(), { ...o, pick: 21 });
+    expect(await startSession(env, "degrees", "email", "nobody@example.org", now(), o)).toBe("no-match");
+    expect(await startSession(env, "degrees", "email", "kim@example.org", now(), o)).toBe("pick");
+    expect(await startSession(env, "degrees", "email", "kim@example.org", now(), { ...o, pick: 99 })).toBe("pick");
+    const r = await startSession(env, "degrees", "email", "kim@example.org", now(), { ...o, pick: 21 });
     expect(await sessionOf(r as Response, "degrees")).toMatchObject({ u: 21, f: "Kim", c: [1] });
   });
 
@@ -542,7 +542,6 @@ describe("pages", () => {
     ["slowDown", slowDownPage("learn", 600)],
     ["degreesHome", degreesHomePage("degrees", "Sam", [])],
     ["unavailable", unavailablePage("degrees", "Down.")],
-    ["nsdcNoAccount", nsdcNoAccountPage("learn")],
     ["googleNoMatch", googleNoMatchPage()],
   ];
   it("every page is uncached, noindex, no-referrer HTML", () => {
@@ -552,7 +551,7 @@ describe("pages", () => {
       expect(r.headers.get("X-Robots-Tag"), name).toBe("noindex");
       expect(r.headers.get("Referrer-Policy"), name).toBe("no-referrer");
     }
-    expect(pages.map(([, r]) => r.status)).toEqual([400, 200, 200, 403, 429, 200, 503, 200, 200]);   // a sign-in page with an error is 400
+    expect(pages.map(([, r]) => r.status)).toEqual([400, 200, 200, 403, 429, 200, 503, 200]);   // a sign-in page with an error is 400
     expect(pages[4][1].headers.get("Retry-After")).toBe("600");
   });
 
@@ -564,7 +563,6 @@ describe("pages", () => {
     expect(await text(checkEmailPage("degrees", "/", "a@b.org"))).toContain("If that address can sign in here, we've sent a code. It expires in 10 minutes.");
     expect(await text(notEnrolledPage("degrees"))).toContain("You're not enrolled in this course.");
     expect(await text(degreesHomePage("degrees", "Sam", []))).toContain("None of your courses are in the backup copy. They'll be back when the main site returns.");
-    expect(await text(nsdcNoAccountPage("learn"))).toContain("Your Saylor account will be ready when the main site is back.");
     expect(await text(googleNoMatchPage())).toContain("We couldn't find a Saylor University Degrees account for this Google account.");
     expect(await text(signInPage("learn", "/"))).toContain("Saylor Learn");
     expect(await text(signInPage("degrees", "/"))).toContain("Saylor University");
